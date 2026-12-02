@@ -6,7 +6,7 @@
  "defaultSignatureAlgorithm": "RS256",
  "revokeRefreshToken": false,
  "refreshTokenMaxReuse": 0,
- "accessTokenLifespan": 43200,
+ "accessTokenLifespan": 300,
  "accessTokenLifespanForImplicitFlow": 43200,
  "ssoSessionIdleTimeout": 1800,
  "ssoSessionMaxLifespan": 36000,

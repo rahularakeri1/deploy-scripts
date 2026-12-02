@@ -46,6 +46,19 @@ curl -s -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
 The partial export already includes the emitter service-account role mappings, so no manual
 role assignment is needed.
 
+### Access token lifespan: 300 s (improve/keycloak-menus)
+
+`accessTokenLifespan` is **300 seconds** (it was 12 h). Both consoles renew their token silently, so people do not notice;
+what changes is how fast a role or menu change, a removed role or a disabled account reaches a token the gateway trusts —
+within about 5 minutes instead of up to 12 h (design: `cce-admin-service/docs/design-keycloak-menus.md` §4). The service
+clients that use `client_credentials` (the emitter adaptors, the gateway's basic-auth exchange) cache a token by its own
+`expires_in` and fetch a new one 30 s before it ends, so they are unaffected.
+
+The realm is imported **only once**: an environment that already has realm `cce` keeps its old lifespan until it is set
+there (Keycloak admin console → Realm settings → Tokens → Access Token Lifespan = 5 minutes, or
+`PUT /admin/realms/cce` with `"accessTokenLifespan": 300`). Apply it to an existing environment only together with the
+consoles that renew on tab focus.
+
 ### Verify end-to-end
 
 ```bash
